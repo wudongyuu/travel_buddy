@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的旅行记录 - 旅伴</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-foreground: var(--card-foreground);
+  }
+  @layer base {
+    body { background: hsl(var(--card-background)); color: hsl(var(--card-foreground)); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+        <nav class="sticky top-0 z-30 border-b" style="background: hsl(var(--background)); border-color: hsl(var(--border));">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between" style="height: 64px;">
+                <a href="index.html" class="flex items-center gap-2 no-underline" data-dom-id="nav-home" style="color: hsl(var(--foreground));">
+                    <i data-lucide="compass" style="width: 24px; height: 24px; color: hsl(var(--primary));"></i>
+                    <span class="font-semibold text-base" style="font-family: var(--font-sans); letter-spacing: var(--tracking-normal);">旅伴</span>
+                </a>
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="plan-form.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-plan">规划</a>
+                    <a href="plan-companion.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-companion">陪伴</a>
+                    <a href="expense-tracker.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-expense">记账</a>
+                    <a href="post-trip.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-diary">日记</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center rounded-full" style="width: 36px; height: 36px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: 13px; font-weight: 600; font-family: var(--font-sans);">林</div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.25; text-wrap: balance; word-break: keep-all;">我的旅行记录</h1>
+                    <p class="mt-1.5 text-sm" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">回顾每一段精彩旅程</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button class="flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-lg no-underline whitespace-nowrap transition-all duration-150" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onclick="window.location.href='plan-form.html'">
+                        <i data-lucide="plus" style="width: 14px; height: 14px;"></i>
+                        <span>新的旅行</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="rounded-lg overflow-hidden cursor-pointer transition-all duration-150" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--accent))'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.transform='translateY(0)';">
+                    <div class="relative h-40">
+                        <img src="assets/image_0_yi19x4.jpg" alt="成都之旅" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(var(--primary) / 0.6) 0%, transparent 100%);"></div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="text-xs font-medium px-2 py-1 rounded-full" style="background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); font-family: var(--font-sans);">进行中</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); text-wrap: balance; word-break: keep-all;">成都三日游</h3>
+                        <p class="text-xs mt-1" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">7月18日 - 7月20日 · 2人</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="wallet" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">预算 ¥7,000</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">四川·成都</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-medium whitespace-nowrap transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="map" style="width: 12px; height: 12px; margin-right: 4px;"></i>查看行程
+                            </button>
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-semibold whitespace-nowrap transition-colors" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.opacity='0.9';" onmouseleave="this.style.opacity='1';">
+                                <i data-lucide="compass" style="width: 12px; height: 12px; margin-right: 4px;"></i>继续规划
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg overflow-hidden cursor-pointer transition-all duration-150" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--accent))'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.transform='translateY(0)';">
+                    <div class="relative h-40">
+                        <img src="assets/image_0_yi19x4.jpg" alt="杭州之旅" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(var(--primary) / 0.6) 0%, transparent 100%);"></div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="text-xs font-medium px-2 py-1 rounded-full" style="background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">已完成</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); text-wrap: balance; word-break: keep-all;">杭州西湖五日游</h3>
+                        <p class="text-xs mt-1" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">5月1日 - 5月5日 · 2人</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="wallet" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">花费 ¥5,800</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">浙江·杭州</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-medium whitespace-nowrap transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="book-open" style="width: 12px; height: 12px; margin-right: 4px;"></i>查看游记
+                            </button>
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-semibold whitespace-nowrap transition-colors" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.opacity='0.9';" onmouseleave="this.style.opacity='1';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px; margin-right: 4px;"></i>复制行程
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg overflow-hidden cursor-pointer transition-all duration-150" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--accent))'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.transform='translateY(0)';">
+                    <div class="relative h-40">
+                        <img src="assets/image_0_yi19x4.jpg" alt="三亚之旅" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(var(--primary) / 0.6) 0%, transparent 100%);"></div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="text-xs font-medium px-2 py-1 rounded-full" style="background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">已完成</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); text-wrap: balance; word-break: keep-all;">三亚海边度假</h3>
+                        <p class="text-xs mt-1" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">3月10日 - 3月15日 · 4人</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="wallet" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">花费 ¥12,500</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">海南·三亚</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-medium whitespace-nowrap transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="book-open" style="width: 12px; height: 12px; margin-right: 4px;"></i>查看游记
+                            </button>
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-semibold whitespace-nowrap transition-colors" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.opacity='0.9';" onmouseleave="this.style.opacity='1';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px; margin-right: 4px;"></i>复制行程
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg overflow-hidden cursor-pointer transition-all duration-150" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--accent))'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.transform='translateY(0)';">
+                    <div class="relative h-40">
+                        <img src="assets/image_0_yi19x4.jpg" alt="北京之旅" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(var(--primary) / 0.6) 0%, transparent 100%);"></div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="text-xs font-medium px-2 py-1 rounded-full" style="background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">已完成</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); text-wrap: balance; word-break: keep-all;">北京文化之旅</h3>
+                        <p class="text-xs mt-1" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">1月20日 - 1月25日 · 2人</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="wallet" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">花费 ¥8,200</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">北京</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-medium whitespace-nowrap transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="book-open" style="width: 12px; height: 12px; margin-right: 4px;"></i>查看游记
+                            </button>
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-semibold whitespace-nowrap transition-colors" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.opacity='0.9';" onmouseleave="this.style.opacity='1';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px; margin-right: 4px;"></i>复制行程
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg overflow-hidden cursor-pointer transition-all duration-150" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--accent))'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.transform='translateY(0)';">
+                    <div class="relative h-40">
+                        <img src="assets/image_0_yi19x4.jpg" alt="西安之旅" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(var(--primary) / 0.6) 0%, transparent 100%);"></div>
+                        <div class="absolute bottom-3 left-3">
+                            <span class="text-xs font-medium px-2 py-1 rounded-full" style="background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">已完成</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); text-wrap: balance; word-break: keep-all;">西安历史之旅</h3>
+                        <p class="text-xs mt-1" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">11月5日 - 11月8日 · 3人</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="wallet" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">花费 ¥6,800</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="map-pin" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                                <span class="text-xs font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">陕西·西安</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2">
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-medium whitespace-nowrap transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="book-open" style="width: 12px; height: 12px; margin-right: 4px;"></i>查看游记
+                            </button>
+                            <button class="flex-1 flex items-center justify-center py-2 text-xs font-semibold whitespace-nowrap transition-colors" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.opacity='0.9';" onmouseleave="this.style.opacity='1';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px; margin-right: 4px;"></i>复制行程
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg overflow-hidden transition-all duration-150" style="background: hsl(var(--card)); border: 2px dashed hsl(var(--border)); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))';" onclick="window.location.href='plan-form.html'">
+                    <div class="h-40 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="flex items-center justify-center mx-auto mb-2" style="width: 40px; height: 40px; background: hsl(var(--muted)); border-radius: var(--radius);">
+                                <i data-lucide="plus" style="width: 20px; height: 20px; color: hsl(var(--primary));"></i>
+                            </div>
+                            <p class="text-sm font-medium" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">创建新行程</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 rounded-lg p-6 text-center" style="background: hsl(var(--accent)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                <i data-lucide="sparkles" style="width: 24px; height: 24px; color: hsl(var(--secondary)); margin: 0 auto 4px;"></i>
+                <h3 class="text-base font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">记录你的每一次旅行</h3>
+                <p class="text-xs mt-2" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">从规划到回忆，让旅伴帮你珍藏每一段美好时光</p>
+                <button class="mt-4 flex items-center gap-1.5 px-6 py-2.5 text-sm font-semibold rounded-lg no-underline whitespace-nowrap transition-all duration-150 mx-auto" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onclick="window.location.href='plan-form.html'">
+                    <span>开始规划新旅程</span>
+                    <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                </button>
+            </div>
+        </section>
+
+        <nav class="fixed bottom-0 left-0 z-30 w-full border-t md:hidden" style="background: hsl(var(--background)); border-color: hsl(var(--border)); padding-bottom: env(safe-area-inset-bottom);">
+            <div class="grid grid-cols-5">
+                <a href="index.html" data-dom-id="nav-home" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="home" class="h-5 w-5"></i>
+                    <span class="text-xs">首页</span>
+                </a>
+                <a href="plan-form.html" data-dom-id="nav-plan" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="map" class="h-5 w-5"></i>
+                    <span class="text-xs">规划</span>
+                </a>
+                <a href="plan-companion.html" data-dom-id="nav-companion" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="compass" class="h-5 w-5"></i>
+                    <span class="text-xs">陪伴</span>
+                </a>
+                <a href="expense-tracker.html" data-dom-id="nav-expense" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="receipt" class="h-5 w-5"></i>
+                    <span class="text-xs">记账</span>
+                </a>
+                <a href="post-trip.html" data-dom-id="nav-diary" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="book-open" class="h-5 w-5"></i>
+                    <span class="text-xs">日记</span>
+                </a>
+            </div>
+        </nav>
+
+        <footer class="hidden w-full border-t py-8 md:block" style="background: hsl(var(--background)); border-color: hsl(var(--border));">
+            <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6 sm:flex-row sm:justify-between lg:px-8">
+                <p class="text-sm" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">旅伴 — 你的 AI 旅行规划助手</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">关于我们</a>
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">使用条款</a>
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">隐私政策</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

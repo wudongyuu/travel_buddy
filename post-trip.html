@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行后回忆 - 旅伴</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-foreground: var(--card-foreground);
+  }
+  @layer base {
+    body { background: hsl(var(--card-background)); color: hsl(var(--card-foreground)); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+        <nav class="sticky top-0 z-30 border-b" style="background: hsl(var(--background)); border-color: hsl(var(--border));">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between" style="height: 64px;">
+                <a href="index.html" class="flex items-center gap-2 no-underline" data-dom-id="nav-home" style="color: hsl(var(--foreground));">
+                    <i data-lucide="compass" style="width: 24px; height: 24px; color: hsl(var(--primary));"></i>
+                    <span class="font-semibold text-base" style="font-family: var(--font-sans); letter-spacing: var(--tracking-normal);">旅伴</span>
+                </a>
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="plan-form.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-plan">规划</a>
+                    <a href="plan-companion.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-companion">陪伴</a>
+                    <a href="expense-tracker.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" onmouseover="this.style.color='hsl(var(--foreground))';this.style.background='hsl(var(--muted))'" onmouseout="this.style.color='hsl(var(--muted-foreground))';this.style.background='transparent'" data-dom-id="nav-expense">记账</a>
+                    <a href="post-trip.html" class="px-3 py-2 text-sm rounded-lg no-underline whitespace-nowrap font-semibold" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" data-dom-id="nav-diary">日记</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center justify-center rounded-full" style="width: 36px; height: 36px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-size: 13px; font-weight: 600; font-family: var(--font-sans);">林</div>
+                </div>
+            </div>
+        </nav>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.25; text-wrap: balance; word-break: keep-all;">旅行后回忆</h1>
+                    <p class="mt-1.5 text-sm" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">成都之旅 · 7月18日 - 7月20日</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button class="flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold rounded-lg no-underline whitespace-nowrap transition-all duration-150" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseover="this.style.opacity='0.9'" onmouseout="this.style.opacity='1'" onclick="generateContent()">
+                        <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                        <span>一键生成</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+            <div class="flex items-center gap-1 p-1 inline-flex rounded-lg" style="background: hsl(var(--muted)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                <button class="content-tab px-5 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all duration-150" style="background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-family: var(--font-sans); border-radius: var(--radius);" data-tab="diary" onclick="switchContentTab('diary')">旅行游记</button>
+                <button class="content-tab px-5 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all duration-150" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" data-tab="social" onclick="switchContentTab('social')">社交文案</button>
+                <button class="content-tab px-5 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all duration-150" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" data-tab="vlog" onclick="switchContentTab('vlog')">Vlog脚本</button>
+                <button class="content-tab px-5 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-all duration-150" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);" data-tab="budget" onclick="switchContentTab('budget')">预算总结</button>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div id="content-diary" class="content-panel">
+                <div class="rounded-lg p-5 mb-6" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="book-open" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                            <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">成都三日游游记</span>
+                        </div>
+                        <button onclick="copyToClipboard('diary-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                            <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                        </button>
+                    </div>
+                    <div id="diary-content" style="font-family: var(--font-sans);">
+                        <h2 class="text-lg font-semibold mb-4" style="color: hsl(var(--foreground));">成都，一座来了就不想走的城市</h2>
+                        <p class="text-sm mb-4" style="color: hsl(var(--foreground)); line-height: 1.7;">成都，这座被称为"天府之国"的城市，总是能给人带来无尽的惊喜。这次的三日之旅，让我对这座城市有了更深的认识和喜爱。</p>
+                        <h3 class="text-base font-semibold mb-3 mt-6" style="color: hsl(var(--foreground));">Day 1：感受老成都的慢生活</h3>
+                        <p class="text-sm mb-4" style="color: hsl(var(--foreground)); line-height: 1.7;">清晨的宽窄巷子格外宁静，青石板路在晨光中显得格外有韵味。我们漫步在宽窄巷子中，感受着老成都的历史气息。中午时分，在鹤鸣茶社喝上一杯盖碗茶，看着周围悠闲的人们，仿佛时间都慢了下来。</p>
+                        <p class="text-sm mb-4" style="color: hsl(var(--foreground)); line-height: 1.7;">下午，我们来到了大熊猫繁育研究基地。看到那些可爱的大熊猫，尤其是刚出生的幼崽，心里的萌点被彻底激发了。晚上，夜游锦里古街，红灯笼映衬着古建筑，别有一番风味。</p>
+                        <h3 class="text-base font-semibold mb-3 mt-6" style="color: hsl(var(--foreground));">Day 2：都江堰与青城山的自然之旅</h3>
+                        <p class="text-sm mb-4" style="color: hsl(var(--foreground)); line-height: 1.7;">第二天一早，我们前往都江堰，感受千年水利工程的伟大。鱼嘴、飞沙堰、宝瓶口，每一处都体现着古人的智慧。下午，来到青城山前山，道教文化与自然风光完美融合，山路平缓，非常适合休闲徒步。</p>
+                        <h3 class="text-base font-semibold mb-3 mt-6" style="color: hsl(var(--foreground));">Day 3：文化与时尚的碰撞</h3>
+                        <p class="text-sm mb-4" style="color: hsl(var(--foreground)); line-height: 1.7;">最后一天，我们参观了武侯祠和杜甫草堂，感受三国文化与诗圣情怀。下午，来到太古里和IFS，体验成都的时尚与繁华。在IFS顶楼与爬墙熊猫合影，成为这次旅行的完美收尾。</p>
+                        <p class="text-sm mt-6" style="color: hsl(var(--foreground)); line-height: 1.7;">成都是一座让人念念不忘的城市，美食、文化、慢生活，每一样都让人着迷。期待下次再来！</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-lg p-4" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="calendar" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                            <span class="text-xs font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">旅行亮点</span>
+                        </div>
+                        <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); line-height: 1.6;">大熊猫基地看幼崽、都江堰水利工程、宽窄巷子喝盖碗茶</p>
+                    </div>
+                    <div class="rounded-lg p-4" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="utensils" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                            <span class="text-xs font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">美食记忆</span>
+                        </div>
+                        <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); line-height: 1.6;">钟水饺、龙抄手、串串香、火锅、盖碗茶</p>
+                    </div>
+                    <div class="rounded-lg p-4" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="camera" style="width: 14px; height: 14px; color: hsl(var(--secondary));"></i>
+                            <span class="text-xs font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">精彩瞬间</span>
+                        </div>
+                        <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); line-height: 1.6;">IFS爬墙熊猫、宽窄巷子青石板路、锦里夜景</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-social" class="content-panel hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="message-circle" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">朋友圈文案</span>
+                            </div>
+                            <button onclick="copyToClipboard('wechat-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                            </button>
+                        </div>
+                        <div id="wechat-content" class="p-3 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                            <p class="text-sm" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">成都三日游圆满结束 🐼</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">宽窄巷子喝盖碗茶，大熊猫基地吸熊猫，都江堰看千年水利工程，太古里打卡爬墙熊猫... 成都真的是一座来了就不想走的城市！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">美食更是绝绝子，钟水饺、龙抄手、串串香，每一口都是幸福的味道 🍜</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--secondary)); font-family: var(--font-sans); line-height: 1.6;">#成都旅行 #大熊猫 #火锅 #旅行日记</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="hash" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">小红书文案</span>
+                            </div>
+                            <button onclick="copyToClipboard('xiaohongshu-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                            </button>
+                        </div>
+                        <div id="xiaohongshu-content" class="p-3 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                            <p class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">成都三日游攻略来啦！！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">姐妹们，成都真的太好逛了！！给你们整理了一份超详细的三日游攻略👇</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">📍Day1：宽窄巷子→人民公园→大熊猫基地→锦里</p>
+                            <p class="text-sm" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">📍Day2：都江堰→青城山→玉林路美食</p>
+                            <p class="text-sm" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">📍Day3：武侯祠→杜甫草堂→太古里</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--secondary)); font-family: var(--font-sans); line-height: 1.6;">Tips：大熊猫基地一定要早点去！IFS爬墙熊猫一定要拍照！火锅一定要吃！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--secondary)); font-family: var(--font-sans); line-height: 1.6;">#成都旅游攻略 #宽窄巷子 #大熊猫 #太古里 #旅行穿搭</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="twitter" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">微博文案</span>
+                            </div>
+                            <button onclick="copyToClipboard('weibo-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                            </button>
+                        </div>
+                        <div id="weibo-content" class="p-3 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                            <p class="text-sm" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">成都三日游结束啦！太快乐了！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">🐼 在大熊猫基地看到了超可爱的熊猫幼崽！萌化了！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">🍜 吃了钟水饺、龙抄手、串串香、火锅... 成都美食真的绝！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">🚶 逛了宽窄巷子、锦里、太古里... 成都太适合慢生活了！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--secondary)); font-family: var(--font-sans); line-height: 1.6;">下次还要来！#成都旅行 #大熊猫 #火锅 #旅行</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="send" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">抖音文案</span>
+                            </div>
+                            <button onclick="copyToClipboard('douyin-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                                <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                            </button>
+                        </div>
+                        <div id="douyin-content" class="p-3 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                            <p class="text-sm" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">成都！真的太香了！！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--foreground)); font-family: var(--font-sans); line-height: 1.6;">吃不完的美食，看不完的美景！</p>
+                            <p class="text-sm mt-2" style="color: hsl(var(--secondary)); font-family: var(--font-sans); line-height: 1.6;">#成都 #大熊猫 #火锅 #旅行vlog</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-vlog" class="content-panel hidden">
+                <div class="rounded-lg p-5 mb-6" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="video" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                            <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">60秒成都之旅Vlog脚本</span>
+                        </div>
+                        <button onclick="copyToClipboard('vlog-content')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium transition-colors" style="border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); font-family: var(--font-sans); border-radius: var(--radius);" onmouseenter="this.style.borderColor='hsl(var(--primary))'; this.style.color='hsl(var(--primary))';" onmouseleave="this.style.borderColor='hsl(var(--border))'; this.style.color='hsl(var(--muted-foreground))';">
+                            <i data-lucide="copy" style="width: 12px; height: 12px;"></i>复制
+                        </button>
+                    </div>
+                    <div id="vlog-content" class="overflow-x-auto">
+                        <table class="w-full text-sm" style="font-family: var(--font-sans);">
+                            <thead>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <th class="py-3 px-4 text-left font-semibold" style="color: hsl(var(--foreground));">时间</th>
+                                    <th class="py-3 px-4 text-left font-semibold" style="color: hsl(var(--foreground));">镜头</th>
+                                    <th class="py-3 px-4 text-left font-semibold" style="color: hsl(var(--foreground));">内容描述</th>
+                                    <th class="py-3 px-4 text-left font-semibold" style="color: hsl(var(--foreground));">BGM/音效</th>
+                                    <th class="py-3 px-4 text-left font-semibold" style="color: hsl(var(--foreground));">口播</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">0-5s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">全景</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">成都城市天际线/宽窄巷子全景</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">轻快开场音乐</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">成都，一座来了就不想走的城市</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">5-15s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">特写</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">大熊猫吃竹子/幼崽玩耍</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">可爱音效</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">看！大熊猫！太可爱了！</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">15-25s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">中景</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">都江堰水利工程</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">水流声</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">千年智慧，震撼人心</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">25-35s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">特写</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">火锅沸腾/串串香</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">滋滋声</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">美食时间！成都火锅安排！</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid hsl(var(--border));">
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">35-45s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">全景</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">锦里夜景/太古里</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">城市氛围音</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">夜游成都，别有一番风味</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">45-60s</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">全景</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">IFS爬墙熊猫/成都日落</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--muted-foreground));">音乐渐强</td>
+                                    <td class="py-3 px-4" style="color: hsl(var(--foreground));">成都，下次再见！记得关注哦！</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-budget" class="content-panel hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8">
+                        <div class="rounded-lg p-5 mb-6" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                            <div class="flex items-center gap-2 mb-4">
+                                <i data-lucide="wallet" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">预算总结</span>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="p-4 rounded-lg text-center" style="background: hsl(var(--accent)); border-radius: var(--radius);">
+                                    <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">总预算</p>
+                                    <p class="text-lg font-semibold mt-1" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥7,000</p>
+                                </div>
+                                <div class="p-4 rounded-lg text-center" style="background: hsl(var(--accent)); border-radius: var(--radius);">
+                                    <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">实际花费</p>
+                                    <p class="text-lg font-semibold mt-1" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥3,200</p>
+                                </div>
+                                <div class="p-4 rounded-lg text-center" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                                    <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">结余</p>
+                                    <p class="text-lg font-semibold mt-1" style="color: hsl(var(--secondary)); font-family: var(--font-sans);">¥3,800</p>
+                                </div>
+                                <div class="p-4 rounded-lg text-center" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                                    <p class="text-xs" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">预算使用率</p>
+                                    <p class="text-lg font-semibold mt-1" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">46%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                            <div class="flex items-center gap-2 mb-4">
+                                <i data-lucide="bar-chart-3" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">分类花费明细</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">住宿</span>
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥1,200 · 38%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: hsl(var(--border));">
+                                        <div class="h-full rounded-full" style="width: 38%; background: hsl(var(--secondary));"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">餐饮</span>
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥800 · 25%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: hsl(var(--border));">
+                                        <div class="h-full rounded-full" style="width: 25%; background: hsl(var(--accent));"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">交通</span>
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥600 · 19%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: hsl(var(--border));">
+                                        <div class="h-full rounded-full" style="width: 19%; background: hsl(var(--primary));"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">门票</span>
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥350 · 11%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: hsl(var(--border));">
+                                        <div class="h-full rounded-full" style="width: 11%; background: hsl(var(--muted));"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">购物</span>
+                                        <span style="color: hsl(var(--foreground)); font-family: var(--font-sans);">¥250 · 8%</span>
+                                    </div>
+                                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: hsl(var(--border));">
+                                        <div class="h-full rounded-full" style="width: 8%; background: hsl(var(--muted));"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4">
+                        <div class="sticky" style="top: 80px;">
+                            <div class="rounded-lg p-5 mb-6" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i data-lucide="lightbulb" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                    <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">下次预算建议</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="p-2 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                                        <p class="text-xs" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">本次预算使用率较低，下次旅行可以适当增加预算</p>
+                                    </div>
+                                    <div class="p-2 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                                        <p class="text-xs" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">餐饮消费占比较低，可以预留更多美食预算</p>
+                                    </div>
+                                    <div class="p-2 rounded-lg" style="background: hsl(var(--muted)); border-radius: var(--radius);">
+                                        <p class="text-xs" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">交通费用主要用于城际交通，市内交通较节省</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-lg p-5" style="background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius);">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <i data-lucide="compass" style="width: 16px; height: 16px; color: hsl(var(--secondary));"></i>
+                                    <span class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">下次旅行推荐</span>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all" style="background: hsl(var(--muted)); border-radius: var(--radius);" onmouseenter="this.style.background='hsl(var(--accent))';" onmouseleave="this.style.background='hsl(var(--muted))';">
+                                        <div class="flex items-center justify-center" style="width: 40px; height: 40px; background: hsl(var(--secondary)); border-radius: var(--radius);">
+                                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: hsl(var(--secondary-foreground));"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">重庆</h4>
+                                            <p class="text-xs mt-0.5" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">火锅之都，山城魅力</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all" style="background: hsl(var(--muted)); border-radius: var(--radius);" onmouseenter="this.style.background='hsl(var(--accent))';" onmouseleave="this.style.background='hsl(var(--muted))';">
+                                        <div class="flex items-center justify-center" style="width: 40px; height: 40px; background: hsl(var(--accent)); border-radius: var(--radius);">
+                                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: hsl(var(--primary));"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">西安</h4>
+                                            <p class="text-xs mt-0.5" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">历史古都，兵马俑</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-all" style="background: hsl(var(--muted)); border-radius: var(--radius);" onmouseenter="this.style.background='hsl(var(--accent))';" onmouseleave="this.style.background='hsl(var(--muted))';">
+                                        <div class="flex items-center justify-center" style="width: 40px; height: 40px; background: hsl(var(--accent)); border-radius: var(--radius);">
+                                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: hsl(var(--primary));"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold" style="color: hsl(var(--foreground)); font-family: var(--font-sans);">昆明</h4>
+                                            <p class="text-xs mt-0.5" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">春城四季，滇池风光</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="fixed bottom-0 left-0 z-30 w-full border-t md:hidden" style="background: hsl(var(--background)); border-color: hsl(var(--border)); padding-bottom: env(safe-area-inset-bottom);">
+            <div class="grid grid-cols-5">
+                <a href="index.html" data-dom-id="nav-home" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="home" class="h-5 w-5"></i>
+                    <span class="text-xs">首页</span>
+                </a>
+                <a href="plan-form.html" data-dom-id="nav-plan" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="map" class="h-5 w-5"></i>
+                    <span class="text-xs">规划</span>
+                </a>
+                <a href="plan-companion.html" data-dom-id="nav-companion" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="compass" class="h-5 w-5"></i>
+                    <span class="text-xs">陪伴</span>
+                </a>
+                <a href="expense-tracker.html" data-dom-id="nav-expense" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--muted-foreground)); text-decoration: none;">
+                    <i data-lucide="receipt" class="h-5 w-5"></i>
+                    <span class="text-xs">记账</span>
+                </a>
+                <a href="post-trip.html" data-dom-id="nav-diary" data-active="true" class="flex flex-col items-center justify-center gap-0.5 py-2 transition-colors" style="color: hsl(var(--primary)); text-decoration: none;">
+                    <i data-lucide="book-open" class="h-5 w-5"></i>
+                    <span class="text-xs font-medium">日记</span>
+                </a>
+            </div>
+        </nav>
+
+        <footer class="hidden w-full border-t py-8 md:block" style="background: hsl(var(--background)); border-color: hsl(var(--border));">
+            <div class="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6 sm:flex-row sm:justify-between lg:px-8">
+                <p class="text-sm" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans);">旅伴 — 你的 AI 旅行规划助手</p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">关于我们</a>
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">使用条款</a>
+                    <a href="#" class="text-sm transition-colors hover:underline" style="color: hsl(var(--muted-foreground)); font-family: var(--font-sans); text-decoration: none;">隐私政策</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <script>
+        function switchContentTab(tab) {
+            var tabs = document.querySelectorAll('.content-tab');
+            var panels = document.querySelectorAll('.content-panel');
+            tabs.forEach(function(t) {
+                if (t.getAttribute('data-tab') === tab) {
+                    t.style.background = 'hsl(var(--primary))';
+                    t.style.color = 'hsl(var(--primary-foreground))';
+                } else {
+                    t.style.background = 'transparent';
+                    t.style.color = 'hsl(var(--muted-foreground))';
+                }
+            });
+            panels.forEach(function(p) {
+                if (p.id === 'content-' + tab) {
+                    p.classList.remove('hidden');
+                } else {
+                    p.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>
